@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cartica</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: url("fondo.jpg") center/cover no-repeat;
+  overflow: hidden;
+  font-family: cursive;
+}
+
+/* DECORACIONES ESQUINAS */
+.esquina {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.6;
+  animation: flotar 3s infinite ease-in-out;
+}
+
+.esq1 { top: 10px; left: 10px; }
+.esq2 { top: 10px; right: 10px; }
+.esq3 { bottom: 10px; left: 10px; }
+.esq4 { bottom: 10px; right: 10px; }
+
+@keyframes flotar {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* SOBRE */
+.sobre {
+  position: relative;
+  width: 500px;
+  height: 320px;
+  background: linear-gradient(#ff4d6d, #ff8fa3);
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  cursor: pointer;
+  overflow: visible;
+}
+
+/* TAPA */
+.tapa {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff758f;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: 0.8s;
+  z-index: 3;
+}
+
+/* PAPEL */
+.papel {
+  position: absolute;
+  width: 92%;
+  height: 85%;
+  background: #fffdf7;
+  top: 7%;
+  left: 4%;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+
+  transform: translateY(120%);
+  opacity: 0;
+  transition: 0.8s;
+  z-index: 1;
+}
+
+/* TEXTO */
+.papel p {
+  font-size: 16px;
+  color: #333;
+}
+
+/* IMÁGENES */
+.img {
+  position: absolute;
+  width: 180px;
+  transform: scale(0);
+  transition: 1s;
+  z-index: 999;
+  border-radius: 12px;
+}
+
+.arriba { top: 100%; left: 50%; transform: translate(-50%,0) scale(0); }
+.izq    { top: 60%; left: 50%; transform: translate(-50%,0) scale(0); }
+.der    { top: 60%; left: 50%; transform: translate(-50%,0) scale(0); }
+.abajo  { top: 60%; left: 50%; transform: translate(-50%,0) scale(0); }
+
+/* ABRIR */
+.sobre.abierto .tapa {
+  transform: rotateX(180deg);
+}
+
+.sobre.abierto .papel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* IMÁGENES SALIENDO */
+.sobre.abierto .arriba {
+  top: -130px;
+  transform: translate(-50%,0) scale(1);
+}
+
+.sobre.abierto .izq {
+  left: -180px;
+  transform: scale(1);
+}
+
+.sobre.abierto .der {
+  left: 530px;
+  transform: scale(1);
+}
+
+.sobre.abierto .abajo {
+  top: 360px;
+  transform: translate(-50%,0) scale(1);
+}
+
+/* CORAZONES FLOTANDO */
+.corazones span {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: subir 4s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ESQUINAS -->
+<div class="esquina esq1">❤️</div>
+<div class="esquina esq2">💌</div>
+<div class="esquina esq3">❤️</div>
+<div class="esquina esq4">💖</div>
+
+<!-- SOBRE -->
+<div class="sobre" onclick="abrir()">
+  <div class="tapa"></div>
+
+  <div class="papel">
+    <p>
+      Para ti mi vida❤️<br><br>
+      Feliz cumpleaños Milagros de mi corazón, en este dia 28 de abril nació una hermosa, divina, radiante, preciosa, linda, guapa, magnífica, hipnotizante y deslumbrante mujer que hoy dia cumple 19 años de edad.
+      Espero que este dia sea tan especial como tú lo eres para mi, te deseo lo mejor y que todos tus deseos y metas se cumplan (come mucha torta).
+    </p>
+  </div>
+
+  <!-- IMÁGENES -->
+  <img src="leon kennedy 👀.jpg" class="img arriba">
+  <img src="ken.jpg" class="img izq">
+  <img src="lion.jpg" class="img der">
+  <img src="Leon.jpg" class="img abajo">
+
+  <!-- CORAZONES -->
+  <div class="corazones">
+    <span style="left:20%;">❤️</span>
+    <span style="left:40%; animation-delay:1s;">❤️</span>
+    <span style="left:60%; animation-delay:2s;">❤️</span>
+    <span style="left:80%; animation-delay:3s;">❤️</span>
+  </div>
+
+</div>
+
+<script>
+function abrir() {
+  document.querySelector('.sobre').classList.toggle('abierto');
+}
+</script>
+
+</body>
+</html>
